@@ -1,12 +1,10 @@
 {
   "tags": [
-    "Agent Tooling",
+    "AI",
     "Audio",
     "Design",
     "Express",
-    "Geospatial",
     "Graphics",
-    "LLM",
     "LaTeX",
     "Vanilla JS",
     "WebExtension",
@@ -20,22 +18,16 @@
       "id": "open-dungeon",
       "title": "OpenDungeon",
       "shortTitle": "OpenDungeon",
-      "summary": "Generative text-adventure engine with a 20-tool MCP server and an OAuth-gated multiplayer canvas.",
-      "classification": "GENERATIVE ADVENTURE // MCP RUNTIME",
+      "summary": "Generative text-adventure engine with a 20-tool debugging MCP server and an OAuth-gated single player terminal interface.",
+      "classification": "GENERATIVE VIDEO GAME // CHOOSE YOUR OWN ADVENTURE",
       "tags": [
         "Express",
         "Vanilla JS",
-        "LLM",
-        "Agent Tooling",
-        "art"
+        "AI"
       ],
       "repo": "https://github.com/slowbutfast/open-dungeon",
       "liveUrl": "https://open-dungeon-three.vercel.app/",
       "previews": [
-        {
-          "kind": "terminal",
-          "label": "Terminal"
-        },
         {
           "kind": "screenshot",
           "assetKey": "screenshots/open-dungeon.png",
@@ -46,22 +38,17 @@
           "url": "https://open-dungeon-three.vercel.app/",
           "label": "Launch live app"
         }
-      ],
-      "terminalDemo": {
-        "capturedKey": "open-dungeon",
-        "prompt": "$ node"
-      }
+      ]
     },
     {
       "id": "agentic-resume-builder",
       "title": "Agentic Resume Builder",
-      "shortTitle": "Resume Builder",
-      "summary": "Python CLI that renders tailored LaTeX resumes from structured YAML via an argparse-driven build pipeline.",
-      "classification": "AGENTIC DOCUMENT PIPELINE // LaTeX",
+      "shortTitle": "AI Resume Builder",
+      "summary": "Python CLI built for agents that renders tailored LaTeX resumes from structured YAML via an argparse-driven build pipeline.",
+      "classification": "AGENTIC RESUME TOOL // LaTeX",
       "tags": [
-        "Agent Tooling",
-        "LaTeX",
-        "Design"
+        "AI",
+        "LaTeX"
       ],
       "repo": "https://github.com/slowbutfast/agentic-resume-builder",
       "previews": [
@@ -77,14 +64,13 @@
     },
     {
       "id": "pict-climate-risk-viz-chatbot",
-      "title": "PICT Climate Risk Viz",
+      "title": "PICT Climate Risk Visualization Tool",
       "shortTitle": "Climate Risk",
-      "summary": "Geospatial climate-risk chat and raster visualization built on an Express backend with React 19.",
-      "classification": "GEOSPATIAL CLIMATE INTELLIGENCE // RASTER VIZ",
+      "summary": "Geospatial climate-risk chatbot tool and raster visualization built on an Express backend with React 19.",
+      "classification": "PACIFIC SMALL ISLANDS // DATA VIZ",
       "tags": [
         "Express",
-        "LLM",
-        "Geospatial"
+        "AI"
       ],
       "repo": "https://github.com/BrownEarthLab/pict-climate-risk-viz-chatbot",
       "previews": [
@@ -102,10 +88,10 @@
     },
     {
       "id": "transcribe-plus",
-      "title": "Transcribe Plus",
+      "title": "Transcribe+",
       "shortTitle": "Transcribe+",
-      "summary": "Local transcription workspace with a Vite + Express 5 monorepo and an offline product demo video.",
-      "classification": "LOCAL AUDIO TRANSCRIPTION // MONOREPO",
+      "summary": "A prototype for a jazz transcription tool with a Vite and Express 5.",
+      "classification": "FRONTEND DEMO // TRANSCRIPTION TOOL",
       "tags": [
         "Express",
         "Vanilla JS",
@@ -121,25 +107,17 @@
           "caption": "Transcribe Plus product walkthrough"
         },
         {
-          "kind": "terminal",
-          "label": "Terminal"
-        },
-        {
           "kind": "linkout",
           "url": "https://github.com/slowbutfast/transcribe-plus",
           "label": "View repository"
         }
-      ],
-      "terminalDemo": {
-        "capturedKey": "transcribe-plus",
-        "prompt": "$ npm test"
-      }
+      ]
     },
     {
       "id": "sandwave-sim",
-      "title": "Sandwave Sim",
+      "title": "Chladni Sandwave Sim",
       "shortTitle": "Sandwave",
-      "summary": "Vanilla JS Chladni plate acoustic simulator rendering nodal-line sand patterns with Web Audio.",
+      "summary": "Vanilla JS Chladni plate acoustic simulator rendering nodal-line sand patterns.",
       "classification": "ACOUSTIC PHYSICS SIMULATION // CHLADNI PLATES",
       "tags": [
         "Vanilla JS",
@@ -155,26 +133,18 @@
           "caption": "Sandwave Chladni plate view"
         },
         {
-          "kind": "terminal",
-          "label": "Terminal"
-        },
-        {
           "kind": "linkout",
           "url": "https://github.com/slowbutfast/sandwave-sim",
           "label": "View repository"
         }
-      ],
-      "terminalDemo": {
-        "capturedKey": "sandwave-sim",
-        "prompt": "$ npm test"
-      }
+      ]
     },
     {
       "id": "attention-max",
-      "title": "Attention Max",
+      "title": "AttentionMax",
       "shortTitle": "AttentionMax",
-      "summary": "Firefox MV3 extension that gamifies focus sessions with a popup timer and an options dashboard.",
-      "classification": "FOCUS PROTOCOL EXTENSION // MV3",
+      "summary": "Firefox MV3 extension that gamifies focus sessions with streaks, a pomodoro timer and an options dashboard.",
+      "classification": "FOCUS EXTENSION // MV3",
       "tags": [
         "Vanilla JS",
         "WebExtension",
@@ -189,25 +159,17 @@
           "caption": "Attention Max popup UI"
         },
         {
-          "kind": "terminal",
-          "label": "Terminal"
-        },
-        {
           "kind": "linkout",
           "url": "https://github.com/slowbutfast/attention-max-public",
           "label": "View repository"
         }
-      ],
-      "terminalDemo": {
-        "capturedKey": "attention-max",
-        "prompt": "$ npm test"
-      }
+      ]
     },
     {
       "id": "kintsugi-fracture",
       "title": "Kintsugi Fracture",
-      "shortTitle": "Kintsugi 3D",
-      "summary": "WebGL fracture study that reassembles procedurally shattered geometry along gilded kintsugi seams in real time.",
+      "shortTitle": "Kintsugi Fracture",
+      "summary": "WebGL fracture tool that procedurally generates shattered geometry for 3D models mimicking gilded kintsugi seams.",
       "classification": "PROCEDURAL MESH GENERATION // WEBGL",
       "tags": [
         "Graphics",
@@ -242,6 +204,58 @@
       ]
     },
     {
+      "id": "rgb-pencil",
+      "title": "RGB Pencil",
+      "shortTitle": "RGB Pencil",
+      "summary": "An online tool that translates images into colored-pencil RGB strips.",
+      "classification": "OPTICAL COLOR MIXING // DIGITAL TOOL",
+      "tags": [
+        "Graphics",
+        "Design",
+        "art"
+      ],
+      "repo": "https://github.com/slowbutfast/rgb-pencil",
+      "liveUrl": "https://rgb-pencil.vercel.app/",
+      "previews": [
+        {
+          "kind": "linkout",
+          "url": "https://rgb-pencil.vercel.app/",
+          "label": "Launch live app"
+        },
+        {
+          "kind": "linkout",
+          "url": "https://github.com/slowbutfast/rgb-pencil",
+          "label": "View repository"
+        }
+      ]
+    },
+    {
+      "id": "photo-wall",
+      "title": "Photo Wall",
+      "shortTitle": "Photo Wall",
+      "summary": "Infinite 3D gallery built on R3F and WebGL meant to showcase my photography",
+      "classification": "INFINITE 3D GALLERY // R3F & NEXT.JS",
+      "tags": [
+        "Graphics",
+        "Design",
+        "art"
+      ],
+      "repo": "https://github.com/slowbutfast/photo-wall",
+      "liveUrl": "/photos",
+      "previews": [
+        {
+          "kind": "linkout",
+          "url": "/photos",
+          "label": "Launch live app"
+        },
+        {
+          "kind": "linkout",
+          "url": "https://github.com/slowbutfast/photo-wall",
+          "label": "View repository"
+        }
+      ]
+    },
+    {
       "id": "art-wip",
       "title": "art",
       "shortTitle": "art",
@@ -272,20 +286,28 @@
       "y": 0.8
     },
     "ivy-film-festival-2026": {
-      "x": 0.15,
-      "y": 0.75
+      "x": 0.86,
+      "y": 0.94
     },
     "kintsugi-fracture": {
-      "x": 0.84,
-      "y": 0.72
+      "x": 0.7,
+      "y": 0.74
     },
     "open-dungeon": {
       "x": 0.4,
       "y": 0.48
     },
+    "photo-wall": {
+      "x": 0.84,
+      "y": 0.62
+    },
     "pict-climate-risk-viz-chatbot": {
       "x": 0.56,
       "y": 0.22
+    },
+    "rgb-pencil": {
+      "x": 0.74,
+      "y": 0.8
     },
     "sandwave-sim": {
       "x": 0.56,

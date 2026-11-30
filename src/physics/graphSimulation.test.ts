@@ -282,7 +282,7 @@ describe('drag-time bridge snapping and recovery', () => {
       initialPositions: scaleSeeds(PLANAR_NODE_SEEDS, width, height),
     });
 
-    expect(sim.linkStates).toHaveLength(13);
+    expect(sim.linkStates).toHaveLength(LINKS.length);
     const node = sim.findNode('attention-max')!;
     sim.dragStart(node);
     sim.dragMove(node.x + 900, node.y + 400);
@@ -292,7 +292,7 @@ describe('drag-time bridge snapping and recovery', () => {
     sim.resetLayout();
 
     for (let i = 0; i < 600; i += 1) sim.tick();
-    expect(sim.linkStates).toHaveLength(13);
+    expect(sim.linkStates).toHaveLength(LINKS.length);
     expect(sim.linkStates.every((link) => !link.isDetached)).toBe(true);
     sim.destroy();
   });
@@ -503,10 +503,10 @@ describe('visual ambient drift', () => {
 });
 
 describe('proximity pairs never create force links', () => {
-  it('keeps exactly the 13 permanent links in the simulation', () => {
+  it('keeps exactly the permanent catalog links in the simulation', () => {
     const sim = fullSim();
-    expect(sim.links).toHaveLength(13);
-    expect(sim.linkStates).toHaveLength(13);
+    expect(sim.links).toHaveLength(LINKS.length);
+    expect(sim.linkStates).toHaveLength(LINKS.length);
     expect(sim.sim.force('proximity')).toBeUndefined();
     sim.destroy();
   });
@@ -514,17 +514,17 @@ describe('proximity pairs never create force links', () => {
   it('connectLink adds a real forceLink spring and clears on resetLayout', () => {
     const sim = fullSim();
     expect(sim.connectLink('art-wip', 'open-dungeon')).toBe(true);
-    expect(sim.links).toHaveLength(14);
-    expect(sim.linkStates).toHaveLength(14);
+    expect(sim.links).toHaveLength(LINKS.length + 1);
+    expect(sim.linkStates).toHaveLength(LINKS.length + 1);
     expect(sim.findLink('art-wip', 'open-dungeon')).toBeDefined();
     // Duplicate connectLink is ignored.
     expect(sim.connectLink('art-wip', 'open-dungeon')).toBe(false);
-    expect(sim.links).toHaveLength(14);
+    expect(sim.links).toHaveLength(LINKS.length + 1);
 
-    // Resetting layout clears dynamic links back to the 13 permanent edges.
+    // Resetting layout clears dynamic links back to the permanent edges.
     sim.resetLayout();
-    expect(sim.links).toHaveLength(13);
-    expect(sim.linkStates).toHaveLength(13);
+    expect(sim.links).toHaveLength(LINKS.length);
+    expect(sim.linkStates).toHaveLength(LINKS.length);
     expect(sim.findLink('art-wip', 'open-dungeon')).toBeUndefined();
     sim.destroy();
   });
