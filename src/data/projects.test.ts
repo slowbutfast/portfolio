@@ -6,7 +6,6 @@ import {
   ALL_TAGS,
   catalog,
   getVisibleTags,
-  HIDDEN_TAGS,
   projects,
 } from './projects';
 import { PLANAR_NODE_SEEDS } from './graphSeeds';
