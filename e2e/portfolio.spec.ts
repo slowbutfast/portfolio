@@ -10,6 +10,8 @@ const PROJECT_IDS = [
   'attention-max',
   'kintsugi-fracture',
   'ivy-film-festival-2026',
+  'carving-simulation',
+  'photo-wall',
   'art-wip',
 ];
 
@@ -410,11 +412,11 @@ test.describe('portfolio graph SPA', () => {
     );
   });
 
-  test('list view renders 9 cards and a card click opens the project drawer', async ({ page }) => {
+  test('list view renders 11 cards and a card click opens the project drawer', async ({ page }) => {
     const errors = trackErrors(page);
     await page.goto('/');
     await page.getByTestId('view-toggle').click();
-    expect(PROJECT_IDS).toHaveLength(9);
+    expect(PROJECT_IDS).toHaveLength(11);
     for (const id of PROJECT_IDS) {
       await expect(page.getByTestId(`card-${id}`)).toBeVisible();
     }
@@ -424,10 +426,10 @@ test.describe('portfolio graph SPA', () => {
     expect(errors).toEqual([]);
   });
 
-  test('graph view exposes all 9 project nodes through the semantic nav', async ({ page }) => {
+  test('graph view exposes all 11 project nodes through the semantic nav', async ({ page }) => {
     await page.goto('/');
     await expect(page.getByTestId('graph-canvas')).toBeVisible();
-    await expect(page.locator('nav[aria-label="Projects"] button')).toHaveCount(9);
+    await expect(page.locator('nav[aria-label="Projects"] button')).toHaveCount(11);
     for (const id of PROJECT_IDS) {
       await expect(page.getByTestId(`nav-${id}`)).toHaveCount(1);
     }
@@ -927,18 +929,18 @@ test.describe('portfolio graph SPA', () => {
     }
   });
 
-  test('LLM tag pill dims non-matching projects in the semantic nav', async ({ page }) => {
+  test('AI tag pill dims non-matching projects in the semantic nav', async ({ page }) => {
     await page.goto('/');
     await openFilters(page);
-    await page.getByTestId('tag-pill-LLM').click();
+    await page.getByTestId('tag-pill-AI').click();
 
     await expect(page.getByTestId('nav-open-dungeon')).not.toHaveAttribute('data-dimmed', 'true');
     await expect(page.getByTestId('nav-pict-climate-risk-viz-chatbot')).not.toHaveAttribute('data-dimmed', 'true');
+    await expect(page.getByTestId('nav-agentic-resume-builder')).not.toHaveAttribute('data-dimmed', 'true');
 
     await expect(page.getByTestId('nav-transcribe-plus')).toHaveAttribute('data-dimmed', 'true');
     await expect(page.getByTestId('nav-sandwave-sim')).toHaveAttribute('data-dimmed', 'true');
     await expect(page.getByTestId('nav-attention-max')).toHaveAttribute('data-dimmed', 'true');
-    await expect(page.getByTestId('nav-agentic-resume-builder')).toHaveAttribute('data-dimmed', 'true');
   });
 
   test('search dims non-matching projects', async ({ page }) => {
@@ -1167,7 +1169,7 @@ test.describe('portfolio graph SPA', () => {
     await expect(trigger).toHaveAccessibleName('Filters & Layout');
     await expect(dropdown.getByRole('heading', { name: 'Filters' })).toBeVisible();
 
-    await page.getByTestId('tag-pill-LLM').click();
+    await page.getByTestId('tag-pill-AI').click();
     await page.getByTestId('search-input').fill('dungeon');
     await expect(page.getByTestId('nav-transcribe-plus')).toHaveAttribute('data-dimmed', 'true');
 
@@ -1177,7 +1179,7 @@ test.describe('portfolio graph SPA', () => {
     await expect(reset).toHaveText('Reset');
 
     await reset.click();
-    await expect(page.getByTestId('tag-pill-LLM')).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.getByTestId('tag-pill-AI')).toHaveAttribute('aria-pressed', 'false');
     await expect(page.getByTestId('search-input')).toHaveValue('');
     await expect(page.getByTestId('nav-transcribe-plus')).not.toHaveAttribute(
       'data-dimmed',
@@ -1233,19 +1235,19 @@ test.describe('portfolio graph SPA', () => {
       .toBe('grab');
   });
 
-  test('LLM filter dims every edge with a non-matching endpoint', async ({ page }) => {
+  test('AI filter dims every edge with a non-matching endpoint', async ({ page }) => {
     await page.goto('/');
     await openFilters(page);
-    await page.getByTestId('tag-pill-LLM').click();
+    await page.getByTestId('tag-pill-AI').click();
     const raw = await page.getByTestId('graph-canvas').getAttribute('data-dimmed-edges');
     const dimmedEdges = new Set((raw ?? '').split(',').filter(Boolean));
 
-    // Both LLM projects stay bright; the edge between them remains active.
+    // AI projects stay bright; the edge between them remains active.
     expect(dimmedEdges.has(edgeKey('open-dungeon', 'pict-climate-risk-viz-chatbot'))).toBe(false);
     // A mixed active/dimmed pair must dim, unlike the old `&&` behavior.
     expect(dimmedEdges.has(edgeKey('open-dungeon', 'transcribe-plus'))).toBe(true);
     expect(dimmedEdges.has(edgeKey('attention-max', 'kintsugi-fracture'))).toBe(true);
-    expect(dimmedEdges.size).toBe(12);
+    expect(dimmedEdges.size).toBe(15);
   });
 
   test('hover dwell suppresses fast sweeps and opens after 200ms', async ({ page }, testInfo) => {
@@ -1627,13 +1629,13 @@ test.describe('portfolio graph SPA', () => {
       );
     }
 
-    const llmPill = page.getByRole('button', { name: 'LLM', exact: true });
-    await expect(llmPill).toHaveCount(1);
-    await expect(llmPill).toHaveAccessibleName('LLM');
-    await expect(llmPill).toHaveText('LLM');
-    await expect(llmPill).toHaveClass(/fluid-pill/);
+    const aiPill = page.getByRole('button', { name: 'AI', exact: true });
+    await expect(aiPill).toHaveCount(1);
+    await expect(aiPill).toHaveAccessibleName('AI');
+    await expect(aiPill).toHaveText('AI');
+    await expect(aiPill).toHaveClass(/fluid-pill/);
 
-    const generatedContent = await llmPill.evaluate((el) => ({
+    const generatedContent = await aiPill.evaluate((el) => ({
       before: getComputedStyle(el, '::before').content,
       after: getComputedStyle(el, '::after').content,
     }));
@@ -1658,14 +1660,14 @@ test.describe('portfolio graph SPA', () => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/#/p/transcribe-plus');
     await expect(page.getByTestId('project-drawer')).toBeVisible();
-    await expect(page.getByTestId('drawer-title')).toHaveText('Transcribe Plus');
+    await expect(page.getByTestId('drawer-title')).toHaveText('Transcribe+');
   });
 
   test('reduced motion filter toggles repaint the static graph', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
     await openFilters(page);
-    await page.getByTestId('tag-pill-LLM').click();
+    await page.getByTestId('tag-pill-AI').click();
     // The static ring cannot rely on the rAF loop; assert the semantic nav
     // updates and the canvas remains visible after the explicit repaint.
     await expect(page.getByTestId('nav-transcribe-plus')).toHaveAttribute('data-dimmed', 'true');
@@ -1806,7 +1808,7 @@ test.describe('portfolio graph SPA', () => {
     await page.mouse.up();
 
     await expect(canvas).toHaveAttribute('data-art-unlocked', 'true');
-    await expect(canvas).toHaveAttribute('data-art-proximity-links', /open-dungeon/);
+    await expect(canvas).toHaveAttribute('data-art-proximity-links', /sandwave-sim/);
     await expect(canvas).toHaveAttribute('data-art-max-connections', /^[234]$/);
     await expect(canvas).toHaveAttribute('data-rainbow-nodes', 'art-wip');
     await expect(canvas).toHaveAttribute('data-revealed-labels', 'art-wip');
@@ -1845,7 +1847,7 @@ test.describe('portfolio graph SPA', () => {
     await expect(navArt).toBeVisible();
     await expect(canvas).toHaveAttribute('data-rainbow-nodes', 'art-wip');
     await expect(canvas).toHaveAttribute('data-revealed-labels', /\bart-wip\b/);
-    await expect(canvas).toHaveAttribute('data-art-proximity-links', /open-dungeon/);
+    await expect(canvas).toHaveAttribute('data-art-proximity-links', /sandwave-sim/);
     await expect(canvas).toHaveAttribute('data-art-max-connections', /^[234]$/);
 
     // Full page reload ALSO preserves the unlocked art node state and connections.
@@ -1854,7 +1856,7 @@ test.describe('portfolio graph SPA', () => {
     await expect(navArt).toBeVisible();
     await expect(canvas).toHaveAttribute('data-rainbow-nodes', 'art-wip');
     await expect(canvas).toHaveAttribute('data-revealed-labels', /\bart-wip\b/);
-    await expect(canvas).toHaveAttribute('data-art-proximity-links', /open-dungeon/);
+    await expect(canvas).toHaveAttribute('data-art-proximity-links', /sandwave-sim/);
     await expect(canvas).toHaveAttribute('data-art-max-connections', /^[234]$/);
 
     // Pressing Reset layout twice consecutively with no canvas interaction clears art-wip state.

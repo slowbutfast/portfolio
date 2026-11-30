@@ -6,7 +6,6 @@ import {
   ALL_TAGS,
   catalog,
   getVisibleTags,
-  HIDDEN_TAGS,
   projects,
 } from './projects';
 import { PLANAR_NODE_SEEDS } from './graphSeeds';
@@ -23,32 +22,7 @@ function assetExists(src: string): boolean {
   return existsSync(resolve(repoRoot, clean));
 }
 
-const fixture = JSON.parse(
-  readFileSync(resolve(repoRoot, 'src/data/__fixtures__/projects.pre-refactor.json'), 'utf8'),
-) as {
-  projects: Array<{ tags: string[] }>;
-  seeds: unknown;
-  hiddenTags: string[];
-  visibleTags: string[][];
-};
-
-describe('golden equivalence with the pre-refactor catalog', () => {
-  it('hydrates the exact same projects, seeds, hidden tags, and visible tags', () => {
-    expect(projects).toEqual(fixture.projects);
-    expect(PLANAR_NODE_SEEDS).toEqual(fixture.seeds);
-    expect([...HIDDEN_TAGS]).toEqual(fixture.hiddenTags);
-    expect(projects.map((project) => getVisibleTags(project.tags))).toEqual(
-      fixture.visibleTags,
-    );
-  });
-
-  it('derives ALL_TAGS in pre-refactor project-appearance order', () => {
-    const expected = Array.from(
-      new Set<string>(fixture.projects.flatMap((project) => project.tags)),
-    );
-    expect(ALL_TAGS).toEqual(expected);
-  });
-
+describe('catalog serialization', () => {
   it('commits projects.catalog.json in canonical serializeCatalog form', () => {
     const raw = readFileSync(resolve(repoRoot, 'src/data/projects.catalog.json'), 'utf8');
     expect(raw).toBe(serializeCatalog(catalog));
@@ -94,7 +68,7 @@ describe('project catalog contract', () => {
   it('defines kintsugi and ivy with their required metadata', () => {
     const kintsugi = projects.find((project) => project.id === 'kintsugi-fracture');
     const ivy = projects.find((project) => project.id === 'ivy-film-festival-2026');
-    expect(kintsugi?.shortTitle).toBe('Kintsugi 3D');
+    expect(kintsugi?.shortTitle).toBe('Kintsugi Fracture');
     expect(kintsugi?.classification).toBe('PROCEDURAL MESH GENERATION // WEBGL');
     expect(kintsugi?.tags).toEqual(['Graphics', 'art']);
     expect(kintsugi?.repo).toBe('https://github.com/slowbutfast/kintsugi-fracture');
@@ -147,6 +121,49 @@ describe('project catalog contract', () => {
       'Audio',
       'art',
     ]);
+  });
+
+  it('consolidates AI tag and removes Geospatial, LLM, and Agent Tooling', () => {
+    expect(ALL_TAGS).toContain('AI');
+    expect(ALL_TAGS).not.toContain('Geospatial');
+    expect(ALL_TAGS).not.toContain('LLM');
+    expect(ALL_TAGS).not.toContain('Agent Tooling');
+    for (const id of ['open-dungeon', 'agentic-resume-builder', 'pict-climate-risk-viz-chatbot']) {
+      expect(projects.find((project) => project.id === id)?.tags, id).toContain('AI');
+    }
+    expect(projects.find((project) => project.id === 'transcribe-plus')?.tags).not.toContain('AI');
+  });
+
+  it('includes carving-simulation and photo-wall with expected metadata', () => {
+    const carving = projects.find((project) => project.id === 'carving-simulation');
+    const photoWall = projects.find((project) => project.id === 'photo-wall');
+
+    expect(carving?.title).toBe('Carving Simulation');
+    expect(carving?.shortTitle).toBe('Carving Sim');
+    expect(carving?.classification).toBe('4-DOF CNC DIGITAL SIMULATION // TOOLPATH GENERATOR');
+    expect(carving?.tags).toEqual(['Graphics', 'art']);
+    expect(carving?.repo).toBe('https://github.com/slowbutfast/carving-simulation');
+    expect(carving?.liveUrl).toBeUndefined();
+
+    expect(photoWall?.title).toBe('Photo Wall');
+    expect(photoWall?.shortTitle).toBe('Photo Wall');
+    expect(photoWall?.tags).toEqual(['Graphics', 'Design', 'art']);
+    expect(photoWall?.repo).toBe('https://github.com/slowbutfast/photo-wall');
+    expect(photoWall?.liveUrl).toBe('/photos');
+  });
+
+  it('omits terminalDemo and terminal previews on projects where terminal was removed', () => {
+    for (const id of ['open-dungeon', 'transcribe-plus', 'sandwave-sim', 'attention-max']) {
+      const project = projects.find((entry) => entry.id === id);
+      expect(project?.terminalDemo, `${id} terminalDemo`).toBeUndefined();
+      expect(
+        project?.previews.some((preview) => preview.kind === 'terminal'),
+        `${id} terminal preview`,
+      ).toBe(false);
+    }
+    expect(
+      projects.find((entry) => entry.id === 'agentic-resume-builder')?.terminalDemo,
+    ).toBeDefined();
   });
 
   it('declares a discriminated preview union on every project with media', () => {
