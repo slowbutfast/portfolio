@@ -47,10 +47,11 @@ describe('planar catalog invariants', () => {
     expect(connectedToKintsugi).toBe(false);
   });
 
-  it('keys the planar seeds by exactly the catalog ids', () => {
+  it('keys the planar seeds by exactly the active catalog ids', () => {
     expect(Object.keys(PLANAR_NODE_SEEDS).sort()).toEqual([...PROJECT_IDS].sort());
     expect(PLANAR_NODE_SEEDS['pict-climate-risk-viz-chatbot']).toBeDefined();
-    expect(PLANAR_NODE_SEEDS['kintsugi-fracture']).toBeDefined();
+    expect(PLANAR_NODE_SEEDS['carving-simulation']).toBeDefined();
+    expect(PLANAR_NODE_SEEDS['kintsugi-fracture']).toBeUndefined();
     expect(PLANAR_NODE_SEEDS['ivy-film-festival-2026']).toBeDefined();
     expect(PLANAR_NODE_SEEDS['art-wip']).toBeDefined();
   });

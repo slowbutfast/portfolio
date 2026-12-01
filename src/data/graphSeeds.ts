@@ -18,7 +18,13 @@ export interface PlanarSeed {
 
 export const SAFE_CANVAS_MARGIN = 48;
 
-export const PLANAR_NODE_SEEDS: Record<string, PlanarSeed> = catalog.seeds;
+const activeProjectIds = new Set(
+  catalog.projects.filter((project) => !project.archived).map((project) => project.id),
+);
+
+export const PLANAR_NODE_SEEDS: Record<string, PlanarSeed> = Object.fromEntries(
+  Object.entries(catalog.seeds).filter(([id]) => activeProjectIds.has(id)),
+);
 
 /**
  * Map a single normalized seed into the safe interior canvas box

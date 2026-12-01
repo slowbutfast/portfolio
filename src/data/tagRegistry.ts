@@ -13,7 +13,9 @@ export const HIDDEN_TAGS: ReadonlySet<ParadigmTag> = new Set<ParadigmTag>(catalo
  * ControlsOverlay pills keep their original order.
  */
 export const ALL_TAGS: ParadigmTag[] = Array.from(
-  new Set<ParadigmTag>(catalog.projects.flatMap((project) => project.tags)),
+  new Set<ParadigmTag>(
+    catalog.projects.filter((project) => !project.archived).flatMap((project) => project.tags),
+  ),
 );
 
 export function getVisibleTags(

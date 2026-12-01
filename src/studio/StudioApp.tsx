@@ -94,7 +94,10 @@ function nonCrossingSeed(
   seeds: SeedMap,
   hiddenTags: string[],
 ): { x: number; y: number } {
-  const edges = deriveEdges(projects, new Set(hiddenTags));
+  const edges = deriveEdges(
+    projects.filter((project) => !project.archived),
+    new Set(hiddenTags),
+  );
   for (let y = 0.08; y <= 0.92; y += 0.06) {
     for (let x = 0.08; x <= 0.92; x += 0.06) {
       const candidate = { x, y };
@@ -154,13 +157,24 @@ export default function StudioApp({ onExit }: StudioAppProps) {
   );
 
   const edges = useMemo<GraphEdge[]>(
-    () => (draft ? deriveEdges(draft.projects, new Set(draft.hiddenTags)) : []),
+    () =>
+      draft
+        ? deriveEdges(
+            draft.projects.filter((project) => !project.archived),
+            new Set(draft.hiddenTags),
+          )
+        : [],
     [draft],
   );
 
   const baselineEdges = useMemo<GraphEdge[]>(
     () =>
-      data ? deriveEdges(data.catalog.projects, new Set(data.catalog.hiddenTags)) : [],
+      data
+        ? deriveEdges(
+            data.catalog.projects.filter((project) => !project.archived),
+            new Set(data.catalog.hiddenTags),
+          )
+        : [],
     [data],
   );
 
@@ -603,6 +617,7 @@ export default function StudioApp({ onExit }: StudioAppProps) {
                       'hideOverview',
                       'revealLabelOnInspect',
                       'rainbowOnInteract',
+                      'archived',
                     ] as const
                   ).map((flag) => (
                     <label key={flag} className="flex items-center gap-2 font-mono text-xs">

@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import {
   ALL_TAGS,
+  archivedProjects,
   catalog,
   getVisibleTags,
   projects,
@@ -65,9 +66,13 @@ describe('project catalog contract', () => {
     expect(countSeedCrossings(positions, edges, projects.map((project) => project.id))).toBe(0);
   });
 
-  it('defines kintsugi and ivy with their required metadata', () => {
-    const kintsugi = projects.find((project) => project.id === 'kintsugi-fracture');
+  it('defines archived kintsugi and active ivy with their required metadata', () => {
+    expect(projects.find((project) => project.id === 'kintsugi-fracture')).toBeUndefined();
+    expect(PLANAR_NODE_SEEDS['kintsugi-fracture']).toBeUndefined();
+
+    const kintsugi = archivedProjects.find((project) => project.id === 'kintsugi-fracture');
     const ivy = projects.find((project) => project.id === 'ivy-film-festival-2026');
+    expect(kintsugi?.archived).toBe(true);
     expect(kintsugi?.shortTitle).toBe('Kintsugi Fracture');
     expect(kintsugi?.classification).toBe('PROCEDURAL MESH GENERATION // WEBGL');
     expect(kintsugi?.tags).toEqual(['Graphics', 'art']);
@@ -79,6 +84,16 @@ describe('project catalog contract', () => {
     expect(ivy?.tags).toEqual(['Design']);
     expect(ivy?.repo).toBeUndefined();
     expect(ivy?.liveUrl).toBe('https://www.ivyfilmfestival.org/');
+  });
+
+  it('rejects archiving the reserved art-wip project in validateCatalog', () => {
+    const invalid = {
+      ...catalog,
+      projects: catalog.projects.map((project) =>
+        project.id === 'art-wip' ? { ...project, archived: true } : project,
+      ),
+    };
+    expect(validateCatalog(invalid)).toContain('reserved project "art-wip" cannot be archived');
   });
 
   it('declares live demo URLs for transcribe-plus and sandwave-sim', () => {

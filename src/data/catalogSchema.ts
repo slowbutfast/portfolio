@@ -32,6 +32,7 @@ export interface CatalogProject {
   omitIndex?: boolean;
   hideOverview?: boolean;
   revealLabelOnInspect?: boolean;
+  archived?: boolean;
   previews: CatalogPreview[];
   terminalDemo?: CatalogTerminalDemo;
 }
@@ -61,6 +62,7 @@ const PROJECT_FIELD_ORDER = [
   'omitIndex',
   'hideOverview',
   'revealLabelOnInspect',
+  'archived',
   'previews',
   'terminalDemo',
 ] as const;
@@ -200,10 +202,14 @@ export function validateCatalog(input: unknown, registries: CatalogRegistries = 
         'omitIndex',
         'hideOverview',
         'revealLabelOnInspect',
+        'archived',
       ] as const) {
         if (project[flag] !== undefined && typeof project[flag] !== 'boolean') {
           errors.push(`projects[${label}].${flag} must be a boolean`);
         }
+      }
+      if (id === RESERVED_PROJECT_ID && project.archived === true) {
+        errors.push(`reserved project "${RESERVED_PROJECT_ID}" cannot be archived`);
       }
       if (!Array.isArray(project.tags)) {
         errors.push(`projects[${label}].tags must be an array`);
@@ -279,15 +285,16 @@ export function validateCatalog(input: unknown, registries: CatalogRegistries = 
     }
     if (errors.length === 0 && Array.isArray(projects)) {
       // Every shape invariant passed above, so the cast is safe; reuse the
-      // production edge derivation instead of maintaining a second copy.
-      const edges = deriveEdges(
-        projects as Array<{ id: string; tags: string[] }>,
-        hiddenSet,
-      );
+      // production edge derivation over active (non-archived) projects only.
+      const activeProjects = (
+        projects as Array<{ id: string; tags: string[]; archived?: boolean }>
+      ).filter((project) => !project.archived);
+      const edges = deriveEdges(activeProjects, hiddenSet);
       const positions: Positions = {};
-      for (const [id, seed] of Object.entries(seeds)) {
+      for (const project of activeProjects) {
+        const seed = seeds[project.id];
         if (isRecord(seed) && typeof seed.x === 'number' && typeof seed.y === 'number') {
-          positions[id] = [seed.x, seed.y];
+          positions[project.id] = [seed.x, seed.y];
         }
       }
       if (countSeedCrossings(positions, edges) > 0) {
