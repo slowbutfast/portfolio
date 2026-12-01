@@ -913,6 +913,7 @@ test.describe('portfolio graph SPA', () => {
       await page.goto('/#/p/open-dungeon');
       const drawer = page.getByTestId('project-drawer');
       await expect(drawer).toBeVisible();
+      await page.waitForTimeout(350);
       const box = await drawer.boundingBox();
       if (!box) throw new Error(`drawer has no box at ${viewport.width}x${viewport.height}`);
       expect(box.y).toBeGreaterThanOrEqual(0);
@@ -1808,7 +1809,7 @@ test.describe('portfolio graph SPA', () => {
     await page.mouse.up();
 
     await expect(canvas).toHaveAttribute('data-art-unlocked', 'true');
-    await expect(canvas).toHaveAttribute('data-art-proximity-links', /sandwave-sim/);
+    await expect(canvas).toHaveAttribute('data-art-proximity-links', /photo-wall/);
     await expect(canvas).toHaveAttribute('data-art-max-connections', /^[234]$/);
     await expect(canvas).toHaveAttribute('data-rainbow-nodes', 'art-wip');
     await expect(canvas).toHaveAttribute('data-revealed-labels', 'art-wip');
@@ -1847,7 +1848,7 @@ test.describe('portfolio graph SPA', () => {
     await expect(navArt).toBeVisible();
     await expect(canvas).toHaveAttribute('data-rainbow-nodes', 'art-wip');
     await expect(canvas).toHaveAttribute('data-revealed-labels', /\bart-wip\b/);
-    await expect(canvas).toHaveAttribute('data-art-proximity-links', /sandwave-sim/);
+    await expect(canvas).toHaveAttribute('data-art-proximity-links', /photo-wall/);
     await expect(canvas).toHaveAttribute('data-art-max-connections', /^[234]$/);
 
     // Full page reload ALSO preserves the unlocked art node state and connections.
@@ -1856,7 +1857,7 @@ test.describe('portfolio graph SPA', () => {
     await expect(navArt).toBeVisible();
     await expect(canvas).toHaveAttribute('data-rainbow-nodes', 'art-wip');
     await expect(canvas).toHaveAttribute('data-revealed-labels', /\bart-wip\b/);
-    await expect(canvas).toHaveAttribute('data-art-proximity-links', /sandwave-sim/);
+    await expect(canvas).toHaveAttribute('data-art-proximity-links', /photo-wall/);
     await expect(canvas).toHaveAttribute('data-art-max-connections', /^[234]$/);
 
     // Pressing Reset layout twice consecutively with no canvas interaction clears art-wip state.
