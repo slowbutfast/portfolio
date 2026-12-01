@@ -1208,8 +1208,8 @@ test.describe('portfolio graph SPA', () => {
     if (!box) throw new Error('graph canvas has no bounding box');
     // Target sandwave-sim at its resting planar position inside the 40px safe rect
     // without focusing a nav link, so pointerdown blur doesn't trigger a camera reset.
-    const nodeX = box.x + 40 + (box.width - 80) * 0.5;
-    const nodeY = box.y + 40 + (box.height - 80) * 0.61;
+    const nodeX = box.x + 40 + (box.width - 80) * 0.48;
+    const nodeY = box.y + 40 + (box.height - 80) * 0.5;
     const cursorAt = async (x: number, y: number) => {
       await page.mouse.move(x, y);
       await page.waitForTimeout(60);
