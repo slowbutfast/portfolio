@@ -89,11 +89,18 @@ function hydrateProject(project: ProjectCatalog['projects'][number]): ProjectDat
   if (project.omitIndex) hydrated.omitIndex = true;
   if (project.hideOverview) hydrated.hideOverview = true;
   if (project.revealLabelOnInspect) hydrated.revealLabelOnInspect = true;
+  if (project.archived) hydrated.archived = true;
   if (project.terminalDemo) hydrated.terminalDemo = hydrateTerminalDemo(project.terminalDemo);
   return hydrated;
 }
 
-export const projects: ProjectData[] = catalogData.projects.map(hydrateProject);
+const allHydratedProjects: ProjectData[] = catalogData.projects.map(hydrateProject);
+
+export const projects: ProjectData[] = allHydratedProjects.filter((project) => !project.archived);
+
+export const archivedProjects: ProjectData[] = allHydratedProjects.filter(
+  (project) => project.archived,
+);
 
 export function getProjectById(id: string): ProjectData | undefined {
   return projects.find((project) => project.id === id);

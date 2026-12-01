@@ -50,6 +50,8 @@ export interface ProjectData {
   hideOverview?: boolean;
   /** Hide the canvas label pill until the project is clicked in this session. */
   revealLabelOnInspect?: boolean;
+  /** Exclude this project from the active portfolio graph, list, and deep links. */
+  archived?: boolean;
   previews: Preview[];
   terminalDemo?: TerminalDemo;
 }

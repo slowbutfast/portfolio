@@ -8,7 +8,6 @@ const PROJECT_IDS = [
   'transcribe-plus',
   'sandwave-sim',
   'attention-max',
-  'kintsugi-fracture',
   'ivy-film-festival-2026',
   'carving-simulation',
   'photo-wall',
@@ -386,12 +385,12 @@ test.describe('portfolio graph SPA', () => {
     );
     await expect(page.getByTestId('drawer-code')).toHaveCount(0);
 
-    await page.goto('/#/p/kintsugi-fracture');
+    await page.goto('/#/p/photo-wall');
     await expect(page.getByTestId('drawer-code')).toBeVisible();
-    await expect(page.getByTestId('drawer-visit')).toHaveAttribute(
-      'href',
-      'https://kintsugi-fracture.vercel.app/',
-    );
+    await expect(page.getByTestId('drawer-visit')).toHaveAttribute('href', '/photos');
+
+    await page.goto('/#/p/kintsugi-fracture');
+    await expect(page.getByTestId('project-drawer')).toHaveCount(0);
   });
 
   test('Transcribe Plus and Sandwave Sim drawers expose their live demo links', async ({ page }) => {
@@ -412,11 +411,11 @@ test.describe('portfolio graph SPA', () => {
     );
   });
 
-  test('list view renders 11 cards and a card click opens the project drawer', async ({ page }) => {
+  test('list view renders 10 cards and a card click opens the project drawer', async ({ page }) => {
     const errors = trackErrors(page);
     await page.goto('/');
     await page.getByTestId('view-toggle').click();
-    expect(PROJECT_IDS).toHaveLength(11);
+    expect(PROJECT_IDS).toHaveLength(10);
     for (const id of PROJECT_IDS) {
       await expect(page.getByTestId(`card-${id}`)).toBeVisible();
     }
@@ -426,10 +425,10 @@ test.describe('portfolio graph SPA', () => {
     expect(errors).toEqual([]);
   });
 
-  test('graph view exposes all 11 project nodes through the semantic nav', async ({ page }) => {
+  test('graph view exposes all 10 project nodes through the semantic nav', async ({ page }) => {
     await page.goto('/');
     await expect(page.getByTestId('graph-canvas')).toBeVisible();
-    await expect(page.locator('nav[aria-label="Projects"] button')).toHaveCount(11);
+    await expect(page.locator('nav[aria-label="Projects"] button')).toHaveCount(10);
     for (const id of PROJECT_IDS) {
       await expect(page.getByTestId(`nav-${id}`)).toHaveCount(1);
     }
@@ -1119,9 +1118,9 @@ test.describe('portfolio graph SPA', () => {
   }, testInfo) => {
     test.skip(testInfo.project.name !== 'desktop', 'hover previews are desktop-only');
     await page.goto('/');
-    await hoverCenteredNode(page, 'kintsugi-fracture');
+    await hoverCenteredNode(page, 'carving-simulation');
     const card = page.getByTestId('node-hover-card');
-    await expect(card).toContainText('Kintsugi Fracture');
+    await expect(card).toContainText('Carving Simulation');
     await expect(card).not.toContainText('CLI specimen');
     await expect(card).not.toContainText('[CLI Specimen]');
     await expect(card).not.toContainText('>_');
@@ -1247,8 +1246,8 @@ test.describe('portfolio graph SPA', () => {
     expect(dimmedEdges.has(edgeKey('open-dungeon', 'pict-climate-risk-viz-chatbot'))).toBe(false);
     // A mixed active/dimmed pair must dim, unlike the old `&&` behavior.
     expect(dimmedEdges.has(edgeKey('open-dungeon', 'transcribe-plus'))).toBe(true);
-    expect(dimmedEdges.has(edgeKey('photo-wall', 'kintsugi-fracture'))).toBe(true);
-    expect(dimmedEdges.size).toBe(11);
+    expect(dimmedEdges.has(edgeKey('photo-wall', 'carving-simulation'))).toBe(true);
+    expect(dimmedEdges.size).toBe(9);
   });
 
   test('hover dwell suppresses fast sweeps and opens after 200ms', async ({ page }, testInfo) => {
