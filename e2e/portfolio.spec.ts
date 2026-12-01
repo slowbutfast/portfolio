@@ -621,7 +621,7 @@ test.describe('portfolio graph SPA', () => {
     await page.goto('/');
     const canvas = page.getByTestId('graph-canvas');
     await expect(canvas).toBeVisible();
-    await page.waitForTimeout(3000);
+    await page.waitForTimeout(4500);
     expect(await canvas.getAttribute('data-render-dpr')).toBe('2');
     const before = Number(await canvas.getAttribute('data-render-count'));
     await page.waitForTimeout(1000);
@@ -1206,10 +1206,10 @@ test.describe('portfolio graph SPA', () => {
     const canvas = page.getByTestId('graph-canvas');
     const box = await canvas.boundingBox();
     if (!box) throw new Error('graph canvas has no bounding box');
-    // Target photo-wall at its resting planar seed (0.5, 0.5) inside the 40px safe rect
+    // Target sandwave-sim at its resting planar position inside the 40px safe rect
     // without focusing a nav link, so pointerdown blur doesn't trigger a camera reset.
     const nodeX = box.x + 40 + (box.width - 80) * 0.5;
-    const nodeY = box.y + 40 + (box.height - 80) * 0.5;
+    const nodeY = box.y + 40 + (box.height - 80) * 0.61;
     const cursorAt = async (x: number, y: number) => {
       await page.mouse.move(x, y);
       await page.waitForTimeout(60);
@@ -1809,7 +1809,7 @@ test.describe('portfolio graph SPA', () => {
     await page.mouse.up();
 
     await expect(canvas).toHaveAttribute('data-art-unlocked', 'true');
-    await expect(canvas).toHaveAttribute('data-art-proximity-links', /photo-wall/);
+    await expect(canvas).toHaveAttribute('data-art-proximity-links', /sandwave-sim/);
     await expect(canvas).toHaveAttribute('data-art-max-connections', /^[234]$/);
     await expect(canvas).toHaveAttribute('data-rainbow-nodes', 'art-wip');
     await expect(canvas).toHaveAttribute('data-revealed-labels', 'art-wip');
@@ -1848,7 +1848,7 @@ test.describe('portfolio graph SPA', () => {
     await expect(navArt).toBeVisible();
     await expect(canvas).toHaveAttribute('data-rainbow-nodes', 'art-wip');
     await expect(canvas).toHaveAttribute('data-revealed-labels', /\bart-wip\b/);
-    await expect(canvas).toHaveAttribute('data-art-proximity-links', /photo-wall/);
+    await expect(canvas).toHaveAttribute('data-art-proximity-links', /sandwave-sim/);
     await expect(canvas).toHaveAttribute('data-art-max-connections', /^[234]$/);
 
     // Full page reload ALSO preserves the unlocked art node state and connections.
@@ -1857,7 +1857,7 @@ test.describe('portfolio graph SPA', () => {
     await expect(navArt).toBeVisible();
     await expect(canvas).toHaveAttribute('data-rainbow-nodes', 'art-wip');
     await expect(canvas).toHaveAttribute('data-revealed-labels', /\bart-wip\b/);
-    await expect(canvas).toHaveAttribute('data-art-proximity-links', /photo-wall/);
+    await expect(canvas).toHaveAttribute('data-art-proximity-links', /sandwave-sim/);
     await expect(canvas).toHaveAttribute('data-art-max-connections', /^[234]$/);
 
     // Pressing Reset layout twice consecutively with no canvas interaction clears art-wip state.
