@@ -1208,8 +1208,8 @@ test.describe('portfolio graph SPA', () => {
     if (!box) throw new Error('graph canvas has no bounding box');
     // Target sandwave-sim at its resting planar position inside the 40px safe rect
     // without focusing a nav link, so pointerdown blur doesn't trigger a camera reset.
-    const nodeX = box.x + 40 + (box.width - 80) * 0.48;
-    const nodeY = box.y + 40 + (box.height - 80) * 0.5;
+    const nodeX = box.x + 40 + (box.width - 80) * 0.5;
+    const nodeY = box.y + 40 + (box.height - 80) * 0.36;
     const cursorAt = async (x: number, y: number) => {
       await page.mouse.move(x, y);
       await page.waitForTimeout(60);
@@ -1247,8 +1247,8 @@ test.describe('portfolio graph SPA', () => {
     expect(dimmedEdges.has(edgeKey('open-dungeon', 'pict-climate-risk-viz-chatbot'))).toBe(false);
     // A mixed active/dimmed pair must dim, unlike the old `&&` behavior.
     expect(dimmedEdges.has(edgeKey('open-dungeon', 'transcribe-plus'))).toBe(true);
-    expect(dimmedEdges.has(edgeKey('attention-max', 'kintsugi-fracture'))).toBe(true);
-    expect(dimmedEdges.size).toBe(15);
+    expect(dimmedEdges.has(edgeKey('photo-wall', 'kintsugi-fracture'))).toBe(true);
+    expect(dimmedEdges.size).toBe(11);
   });
 
   test('hover dwell suppresses fast sweeps and opens after 200ms', async ({ page }, testInfo) => {

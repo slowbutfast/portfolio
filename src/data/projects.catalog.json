@@ -147,9 +147,7 @@
       "classification": "FOCUS EXTENSION // MV3",
       "tags": [
         "Vanilla JS",
-        "WebExtension",
-        "Design",
-        "Graphics"
+        "WebExtension"
       ],
       "repo": "https://github.com/slowbutfast/attention-max-public",
       "previews": [
@@ -267,48 +265,48 @@
   ],
   "seeds": {
     "agentic-resume-builder": {
-      "x": 0.24,
-      "y": 0.47
+      "x": 0.28,
+      "y": 0.3
     },
     "art-wip": {
       "x": 0.14,
       "y": 0.2
     },
     "attention-max": {
-      "x": 0.68,
-      "y": 0.56
+      "x": 0.66,
+      "y": 0.44
     },
     "carving-simulation": {
-      "x": 0.65,
-      "y": 0.72
+      "x": 0.64,
+      "y": 0.74
     },
     "ivy-film-festival-2026": {
-      "x": 0.14,
-      "y": 0.75
+      "x": 0.16,
+      "y": 0.74
     },
     "kintsugi-fracture": {
       "x": 0.84,
-      "y": 0.78
+      "y": 0.72
     },
     "open-dungeon": {
-      "x": 0.2,
-      "y": 0.58
+      "x": 0.24,
+      "y": 0.44
     },
     "photo-wall": {
       "x": 0.42,
-      "y": 0.7
+      "y": 0.68
     },
     "pict-climate-risk-viz-chatbot": {
       "x": 0.56,
-      "y": 0.34
+      "y": 0.18
     },
     "sandwave-sim": {
-      "x": 0.48,
-      "y": 0.52
+      "x": 0.5,
+      "y": 0.36
     },
     "transcribe-plus": {
       "x": 0.84,
-      "y": 0.3
+      "y": 0.2
     }
   }
 }
