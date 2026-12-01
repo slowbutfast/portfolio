@@ -267,48 +267,48 @@
   ],
   "seeds": {
     "agentic-resume-builder": {
-      "x": 0.18,
-      "y": 0.5
+      "x": 0.28,
+      "y": 0.16
     },
     "art-wip": {
-      "x": 0.16,
-      "y": 0.22
-    },
-    "attention-max": {
       "x": 0.5,
-      "y": 0.74
-    },
-    "carving-simulation": {
-      "x": 0.67,
-      "y": 0.79
-    },
-    "ivy-film-festival-2026": {
-      "x": 0.15,
       "y": 0.8
     },
+    "attention-max": {
+      "x": 0.72,
+      "y": 0.32
+    },
+    "carving-simulation": {
+      "x": 0.69,
+      "y": 0.54
+    },
+    "ivy-film-festival-2026": {
+      "x": 0.24,
+      "y": 0.58
+    },
     "kintsugi-fracture": {
-      "x": 0.88,
-      "y": 0.72
+      "x": 0.86,
+      "y": 0.78
     },
     "open-dungeon": {
-      "x": 0.4,
-      "y": 0.48
+      "x": 0.3,
+      "y": 0.28
     },
     "photo-wall": {
-      "x": 0.62,
-      "y": 0.9
+      "x": 0.5,
+      "y": 0.5
     },
     "pict-climate-risk-viz-chatbot": {
-      "x": 0.56,
-      "y": 0.22
+      "x": 0.46,
+      "y": 0.14
     },
     "sandwave-sim": {
-      "x": 0.56,
-      "y": 0.55
+      "x": 0.52,
+      "y": 0.27
     },
     "transcribe-plus": {
-      "x": 0.72,
-      "y": 0.42
+      "x": 0.78,
+      "y": 0.14
     }
   }
 }
