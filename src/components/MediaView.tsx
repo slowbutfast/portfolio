@@ -16,7 +16,7 @@ export function MediaView({ previews }: MediaViewProps) {
               controls
               preload="metadata"
               aria-label={preview.caption}
-              className="max-h-72 w-full rounded-xl border border-[var(--color-outline)] bg-[var(--color-bg)]"
+              className="aspect-video max-h-72 w-full rounded-xl border border-[var(--color-outline)] bg-[var(--color-bg)] object-contain"
               poster={preview.poster}
             >
               <source src={preview.src} type="video/mp4" />

@@ -15,7 +15,7 @@ The system SHALL deploy to Vercel without catch-all SPA rewrites, serving client
 - **THEN** Vercel edge returns a real HTTP 404 Not Found error rather than rewriting to `index.html` with status 200.
 
 ### Requirement: Strict Content Security Policy and security headers
-The system SHALL enforce edge security headers on all responses, including a strict Content Security Policy without `'unsafe-inline'` styles (`default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self'; frame-src 'self' https://drive.google.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'`), `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, and `Permissions-Policy: camera=(), microphone=(), geolocation=()`, with policy invariants pinned in `src/utils/csp.ts` (`SPEC_CSP`) and guarded by automated Vitest assertions.
+The system SHALL enforce edge security headers on all responses, including a strict Content Security Policy without `'unsafe-inline'` styles (`default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self' https://dagopdfs9h1alifp.public.blob.vercel-storage.com; connect-src 'self'; frame-src 'self' https://drive.google.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'`), `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, and `Permissions-Policy: camera=(), microphone=(), geolocation=()`, with policy invariants pinned in `src/utils/csp.ts` (`SPEC_CSP`) and guarded by automated Vitest assertions.
 
 #### Scenario: Browser loads application under edge CSP
 - **WHEN** a user visits the deployed application URL

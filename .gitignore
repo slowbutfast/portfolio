@@ -7,3 +7,7 @@ playwright-report/
 .vercel
 .codex/
 .claude/
+
+# Raw demo recordings + encoded Blob uploads (served from Vercel Blob, not git)
+media/
+.env*

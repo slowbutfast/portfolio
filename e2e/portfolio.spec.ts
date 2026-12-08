@@ -440,11 +440,21 @@ test.describe('portfolio graph SPA', () => {
     await page.goto('/');
     await page.getByTestId('view-toggle').click();
 
+    // Open Dungeon leads with its Blob-hosted video; the poster is the first paint.
     const mediaCard = page.getByTestId('card-open-dungeon');
-    await expect(mediaCard.locator('img')).toBeVisible();
-    await expect(mediaCard.locator('img')).toHaveAttribute('loading', 'lazy');
+    await expect(mediaCard.locator('video')).toBeVisible();
+    await expect(mediaCard.locator('video')).toHaveAttribute('preload', 'metadata');
+    await expect(mediaCard.locator('video')).toHaveAttribute('poster', /.+/);
     await expect(
-      mediaCard.locator('img').locator('xpath=..'),
+      mediaCard.locator('video').locator('xpath=..'),
+    ).toHaveClass(/aspect-video/);
+
+    // Screenshot-only projects still render a lazy 16:9 image thumbnail.
+    const imageCard = page.getByTestId('card-pict-climate-risk-viz-chatbot');
+    await expect(imageCard.locator('img')).toBeVisible();
+    await expect(imageCard.locator('img')).toHaveAttribute('loading', 'lazy');
+    await expect(
+      imageCard.locator('img').locator('xpath=..'),
     ).toHaveClass(/aspect-video/);
 
     const terminalCard = page.getByTestId('card-agentic-resume-builder');
@@ -457,7 +467,7 @@ test.describe('portfolio graph SPA', () => {
     const index = mediaCard.getByText('01', { exact: true });
     const heading = mediaCard.locator('h2');
     const summary = mediaCard.locator('p');
-    const preview = mediaCard.locator('img');
+    const preview = mediaCard.locator('video');
     const firstTag = mediaCard.locator('.fluid-pill').first();
     const indexBox = await index.boundingBox();
     const headingBox = await heading.boundingBox();

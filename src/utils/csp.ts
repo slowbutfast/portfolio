@@ -1,10 +1,12 @@
+import { BLOB_MEDIA_ORIGIN } from './blobMedia';
+
 /**
  * Content Security Policy specified by `openspec/specs/edge-deployment/spec.md`
  * ("Strict Content Security Policy and security headers"). `vercel.json` and the
  * deployed response headers are both compared against this single constant.
  */
 export const SPEC_CSP =
-  "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self'; frame-src 'self' https://drive.google.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'";
+  `default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self' ${BLOB_MEDIA_ORIGIN}; connect-src 'self'; frame-src 'self' https://drive.google.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'`;
 
 export type CspDirectives = Map<string, string[]>;
 

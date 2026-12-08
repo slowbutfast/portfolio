@@ -14,10 +14,16 @@ const repoRoot = fileURLToPath(new URL('../../', import.meta.url));
 const TOKEN = 'test-studio-token';
 const ASSET_KEYS = new Set([
   'clip.mp4',
+  'posters/carving-simulation.jpg',
+  'posters/ivy-film-festival-2026.jpg',
+  'posters/open-dungeon.jpg',
+  'posters/photo-wall.jpg',
+  'posters/sandwave-sim.jpg',
+  'posters/transcribe-plus.jpg',
   'screenshots/attention-max.png',
+  'screenshots/attention-max-tasks.png',
   'screenshots/open-dungeon.png',
   'screenshots/pict-climate-risk-viz-chatbot.png',
-  'screenshots/sandwave-sim.png',
 ]);
 const CAPTURED_KEYS = new Set([
   'agentic-resume-builder',

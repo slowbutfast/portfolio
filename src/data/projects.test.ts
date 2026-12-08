@@ -15,6 +15,7 @@ import { serializeCatalog, validateCatalog } from './catalogSchema';
 import { countSeedCrossings } from '../utils/graphPlanarity';
 import { resolveCommand } from '../utils/terminalCommandResolver';
 import type { Preview } from '../types/portfolio';
+import { BLOB_MEDIA_ORIGIN, isBlobMediaUrl } from '../utils/blobMedia';
 
 const repoRoot = fileURLToPath(new URL('../../', import.meta.url));
 
@@ -27,6 +28,85 @@ describe('catalog serialization', () => {
   it('commits projects.catalog.json in canonical serializeCatalog form', () => {
     const raw = readFileSync(resolve(repoRoot, 'src/data/projects.catalog.json'), 'utf8');
     expect(raw).toBe(serializeCatalog(catalog));
+  });
+});
+
+describe('video preview sources', () => {
+  const BLOB_URL = `${BLOB_MEDIA_ORIGIN}/media/demo-v1.mp4`;
+  const assetKeys = new Set(['clip.mp4', 'posters/demo.jpg']);
+
+  function catalogWithVideo(video: Record<string, unknown>) {
+    const copy = structuredClone(catalog) as unknown as {
+      projects: Array<{ id: string; previews: unknown[] }>;
+    };
+    copy.projects.find((project) => project.id === 'open-dungeon')!.previews = [
+      { kind: 'video', caption: 'Demo', ...video },
+    ];
+    return copy;
+  }
+
+  function errorsFor(video: Record<string, unknown>): string[] {
+    return validateCatalog(catalogWithVideo(video), { assetKeys }).filter((error) =>
+      error.startsWith('projects[open-dungeon].previews[0]'),
+    );
+  }
+
+  it('accepts a bundled assetKey or a Blob url', () => {
+    expect(errorsFor({ assetKey: 'clip.mp4' })).toEqual([]);
+    expect(errorsFor({ url: BLOB_URL, poster: 'posters/demo.jpg' })).toEqual([]);
+  });
+
+  it('rejects a video with both or neither source', () => {
+    expect(errorsFor({ assetKey: 'clip.mp4', url: BLOB_URL })).toEqual([
+      'projects[open-dungeon].previews[0] must set exactly one of assetKey or url, not both',
+    ]);
+    expect(errorsFor({})).toEqual([
+      'projects[open-dungeon].previews[0].assetKey or url is required',
+    ]);
+  });
+
+  it('rejects urls that are not media on our exact Blob store', () => {
+    for (const url of [
+      'https://otherstore.public.blob.vercel-storage.com/media/demo-v1.mp4',
+      `${BLOB_MEDIA_ORIGIN}.evil.example/media/demo-v1.mp4`,
+      BLOB_URL.replace('https:', 'http:'),
+      `${BLOB_MEDIA_ORIGIN}/other/demo-v1.mp4`,
+      `${BLOB_MEDIA_ORIGIN}/media/demo-v1.mp4?download=1`,
+      `${BLOB_MEDIA_ORIGIN}/media/../secret.mp4`,
+      `${BLOB_MEDIA_ORIGIN}/media/notes.txt`,
+      '/media/demo-v1.mp4',
+    ]) {
+      expect(errorsFor({ url }), url).toHaveLength(1);
+    }
+  });
+
+  it('rejects a poster that is not a bundled asset', () => {
+    expect(errorsFor({ url: BLOB_URL, poster: 'posters/missing.jpg' })).toEqual([
+      'projects[open-dungeon].previews[0].poster "posters/missing.jpg" is not a bundled asset',
+    ]);
+  });
+
+  it('keeps screenshots bundled: a Blob url is not a screenshot source', () => {
+    const copy = structuredClone(catalog) as unknown as {
+      projects: Array<{ id: string; previews: unknown[] }>;
+    };
+    copy.projects.find((project) => project.id === 'open-dungeon')!.previews = [
+      { kind: 'screenshot', url: `${BLOB_MEDIA_ORIGIN}/media/demo-v1.png`, caption: 'Shot' },
+    ];
+    expect(
+      validateCatalog(copy, { assetKeys }).filter((error) =>
+        error.startsWith('projects[open-dungeon].previews[0]'),
+      ),
+    ).toEqual(['projects[open-dungeon].previews[0].assetKey is required']);
+  });
+
+  it('serializes Blob videos as kind, url, poster, caption', () => {
+    const withVideo = catalogWithVideo({ poster: 'posters/demo.jpg', url: BLOB_URL });
+    const parsed = JSON.parse(serializeCatalog(withVideo as never)) as {
+      projects: Array<{ id: string; previews: Record<string, unknown>[] }>;
+    };
+    const [video] = parsed.projects.find((project) => project.id === 'open-dungeon')!.previews;
+    expect(Object.keys(video)).toEqual(['kind', 'url', 'poster', 'caption']);
   });
 });
 
@@ -197,14 +277,41 @@ describe('project catalog contract', () => {
     }
   });
 
-  it('points every video/screenshot src at a bundler-imported asset under src/assets/', () => {
+  it('points every video/screenshot src at a bundled asset or the Blob media store', () => {
     for (const project of projects) {
       for (const preview of project.previews) {
         if (preview.kind === 'video' || preview.kind === 'screenshot') {
           const { src } = preview as Extract<Preview, { kind: 'video' | 'screenshot' }>;
-          expect(assetExists(src), `${project.id} missing asset: ${src}`).toBe(true);
+          if (preview.kind === 'video' && src.startsWith('https:')) {
+            expect(isBlobMediaUrl(src), `${project.id} video off the Blob store: ${src}`).toBe(true);
+          } else {
+            expect(assetExists(src), `${project.id} missing asset: ${src}`).toBe(true);
+          }
+        }
+        if (preview.kind === 'video' && preview.poster) {
+          expect(assetExists(preview.poster), `${project.id} missing poster`).toBe(true);
         }
       }
+    }
+  });
+
+  it('serves Blob-hosted walkthroughs with bundled posters for the demo projects', () => {
+    for (const id of [
+      'carving-simulation',
+      'ivy-film-festival-2026',
+      'open-dungeon',
+      'photo-wall',
+      'sandwave-sim',
+      'transcribe-plus',
+    ]) {
+      const project = projects.find((entry) => entry.id === id);
+      const first = project?.previews[0];
+      expect(first?.kind, `${id} should lead with its video`).toBe('video');
+      const video = first as Extract<Preview, { kind: 'video' }>;
+      // Any published version: re-cuts bump -vN rather than overwriting.
+      expect(video.src.startsWith(`${BLOB_MEDIA_ORIGIN}/media/${id}-v`), video.src).toBe(true);
+      expect(video.src).toMatch(/-v\d+\.mp4$/);
+      expect(video.poster).toBeTruthy();
     }
   });
 

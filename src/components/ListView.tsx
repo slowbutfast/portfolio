@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { MonitorPlay, Terminal, Image as ImageIcon, ExternalLink } from 'lucide-react';
 import type { Preview, ProjectData } from '../types/portfolio';
 import { getVisibleTags } from '../data/projects';
@@ -22,6 +23,58 @@ function previewIcons(project: ProjectData) {
   return icons;
 }
 
+/**
+ * Grid-card video: plays muted and looped while the card is on screen and
+ * pauses when it scrolls away, so only visible clips decode. Users who prefer
+ * reduced motion keep the static poster.
+ */
+function AutoplayVideo({
+  src,
+  poster,
+  label,
+}: {
+  src: string;
+  poster?: string;
+  label: string;
+}) {
+  const ref = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = ref.current;
+    if (!video) return;
+    if (typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          // play() rejects when autoplay is blocked; the poster stays up.
+          void video.play().catch(() => undefined);
+        } else {
+          video.pause();
+        }
+      },
+      { threshold: 0.35 },
+    );
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, [src]);
+
+  return (
+    <video
+      ref={ref}
+      src={src}
+      poster={poster}
+      muted
+      loop
+      playsInline
+      preload="metadata"
+      aria-label={label}
+      className="h-full w-full object-cover"
+    />
+  );
+}
+
 function CardPreview({ project }: { project: ProjectData }) {
   const video = project.previews.find(
     (preview): preview is Extract<Preview, { kind: 'video' }> => preview.kind === 'video',
@@ -37,15 +90,10 @@ function CardPreview({ project }: { project: ProjectData }) {
   if (video) {
     return (
       <div className="aspect-video w-full overflow-hidden rounded-xl bg-[var(--color-surface-container)]">
-        <video
+        <AutoplayVideo
           src={video.src}
           poster={video.poster}
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          aria-label={`${project.title} preview`}
-          className="h-full w-full object-cover"
+          label={`${project.title} preview`}
         />
       </div>
     );
