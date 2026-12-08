@@ -21,9 +21,10 @@ mkdir -p "$OUT"
 ONLY=" $* "
 selected() { [[ "$ONLY" == "  " || "$ONLY" == *" $1 "* ]]; }
 
-# raw filename | catalog project id | keep audio (1/0)
+# raw filename | catalog project id | keep audio (1/0) | optional ffmpeg crop (w:h:x:y, source px)
 CLIPS=(
-  "carving-sim demo.mov|carving-simulation|0"
+  # Cropped to the browser viewport (drops tab strip + address bar), exactly 16:9.
+  "carving-sim demo.mov|carving-simulation|0|3008:1692:54:220"
   "iff 2026 demo.mov|ivy-film-festival-2026|0"
   "open-dungeon demo.mov|open-dungeon|0"
   "photo-wall demo.mov|photo-wall|0"
@@ -38,7 +39,7 @@ STILLS=(
 )
 
 for entry in "${CLIPS[@]}"; do
-  IFS='|' read -r raw id audio <<<"$entry"
+  IFS='|' read -r raw id audio crop <<<"$entry"
   selected "$id" || continue
   in="$SRC/$raw"
   out="$OUT/$id-v$VERSION.mp4"
@@ -52,7 +53,7 @@ for entry in "${CLIPS[@]}"; do
 
   echo "→ $raw  ⇒  $out"
   ffmpeg -hide_banner -loglevel error -y -i "$in" \
-    -vf "scale='min(1280,iw)':-2:flags=lanczos,fps=30" \
+    -vf "${crop:+crop=$crop,}scale='min(1280,iw)':-2:flags=lanczos,fps=30" \
     -c:v libx264 -crf 28 -preset slow -profile:v high -pix_fmt yuv420p \
     "${audio_args[@]}" \
     -map_metadata -1 -movflags +faststart \

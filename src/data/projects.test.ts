@@ -308,7 +308,9 @@ describe('project catalog contract', () => {
       const first = project?.previews[0];
       expect(first?.kind, `${id} should lead with its video`).toBe('video');
       const video = first as Extract<Preview, { kind: 'video' }>;
-      expect(video.src).toBe(`${BLOB_MEDIA_ORIGIN}/media/${id}-v1.mp4`);
+      // Any published version: re-cuts bump -vN rather than overwriting.
+      expect(video.src.startsWith(`${BLOB_MEDIA_ORIGIN}/media/${id}-v`), video.src).toBe(true);
+      expect(video.src).toMatch(/-v\d+\.mp4$/);
       expect(video.poster).toBeTruthy();
     }
   });
