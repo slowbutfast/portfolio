@@ -141,11 +141,6 @@
           "caption": "Chladni plate simulation with sound"
         },
         {
-          "kind": "screenshot",
-          "assetKey": "screenshots/sandwave-sim.png",
-          "caption": "Sandwave Chladni plate view"
-        },
-        {
           "kind": "linkout",
           "url": "https://github.com/slowbutfast/sandwave-sim",
           "label": "View repository"

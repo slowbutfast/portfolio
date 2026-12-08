@@ -24,7 +24,6 @@ const ASSET_KEYS = new Set([
   'screenshots/attention-max-tasks.png',
   'screenshots/open-dungeon.png',
   'screenshots/pict-climate-risk-viz-chatbot.png',
-  'screenshots/sandwave-sim.png',
 ]);
 const CAPTURED_KEYS = new Set([
   'agentic-resume-builder',

@@ -164,10 +164,4 @@ cp "$PICT_SHOT" "$SCREENSHOT_DIR/pict-climate-risk-viz-chatbot.png"
 cp "$ATTN_SHOT" "$SCREENSHOT_DIR/attention-max.png"
 echo "screenshots: copied open-dungeon, pict-climate-risk-viz-chatbot, attention-max"
 
-# sandwave-sim: headless 1280x720 Playwright capture of the live Chladni app.
-require_file "$SIBLING_BASE/sandwave-sim/index.html"
-node "$SCRIPT_DIR/capture-sandwave.mjs" \
-  "$SIBLING_BASE/sandwave-sim/index.html" \
-  "$SCREENSHOT_DIR/sandwave-sim.png"
-
 echo "capture-demos complete."
