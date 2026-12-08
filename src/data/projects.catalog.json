@@ -239,6 +239,12 @@
       "repo": "https://github.com/slowbutfast/carving-simulation",
       "previews": [
         {
+          "kind": "video",
+          "url": "https://dagopdfs9h1alifp.public.blob.vercel-storage.com/media/carving-simulation-v1.mp4",
+          "poster": "posters/carving-simulation.jpg",
+          "caption": "4-DOF wax carver simulation walkthrough"
+        },
+        {
           "kind": "linkout",
           "url": "https://github.com/slowbutfast/carving-simulation",
           "label": "View repository"

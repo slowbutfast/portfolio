@@ -6,8 +6,9 @@
 # cache: bump VERSION (or a per-clip override) whenever a clip is re-cut, never
 # overwrite a published name.
 #
-# Usage: bash scripts/encode-media.sh            # encode everything
-#        VERSION=2 bash scripts/encode-media.sh  # new version for all clips
+# Usage: bash scripts/encode-media.sh                      # encode everything
+#        bash scripts/encode-media.sh carving-simulation   # only these catalog ids
+#        VERSION=2 bash scripts/encode-media.sh <id>       # re-cut one clip as -v2
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
@@ -16,8 +17,13 @@ OUT=media/blob
 VERSION="${VERSION:-1}"
 mkdir -p "$OUT"
 
+# Optional positional args restrict the run to those catalog ids (stills are skipped).
+ONLY=" $* "
+selected() { [[ "$ONLY" == "  " || "$ONLY" == *" $1 "* ]]; }
+
 # raw filename | catalog project id | keep audio (1/0)
 CLIPS=(
+  "carving-sim demo.mov|carving-simulation|0"
   "iff 2026 demo.mov|ivy-film-festival-2026|0"
   "open-dungeon demo.mov|open-dungeon|0"
   "photo-wall demo.mov|photo-wall|0"
@@ -33,6 +39,7 @@ STILLS=(
 
 for entry in "${CLIPS[@]}"; do
   IFS='|' read -r raw id audio <<<"$entry"
+  selected "$id" || continue
   in="$SRC/$raw"
   out="$OUT/$id-v$VERSION.mp4"
   poster="$OUT/$id-poster-v$VERSION.jpg"
@@ -57,6 +64,7 @@ done
 
 for entry in "${STILLS[@]}"; do
   IFS='|' read -r raw name <<<"$entry"
+  [[ "$ONLY" == "  " ]] || continue
   out="$OUT/$name-v$VERSION.png"
   echo "→ $raw  ⇒  $out"
   # Re-encode through ffmpeg to drop metadata (EXIF/ICC from screenshot tools).

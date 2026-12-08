@@ -297,6 +297,7 @@ describe('project catalog contract', () => {
 
   it('serves Blob-hosted walkthroughs with bundled posters for the demo projects', () => {
     for (const id of [
+      'carving-simulation',
       'ivy-film-festival-2026',
       'open-dungeon',
       'photo-wall',
