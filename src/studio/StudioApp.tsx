@@ -725,25 +725,53 @@ export default function StudioApp({ onExit }: StudioAppProps) {
                     </Field>
                     {preview.kind === 'screenshot' || preview.kind === 'video' ? (
                       <>
-                        <Field label="Asset">
-                          <select
-                            className={inputClass}
-                            data-testid={`studio-asset-${index}`}
-                            value={preview.assetKey}
-                            onChange={(event) =>
-                              setPreview(selected.id, index, {
-                                ...preview,
-                                assetKey: event.target.value,
-                              })
-                            }
-                          >
-                            {(data?.assetKeys ?? []).map((key) => (
-                              <option key={key} value={key}>
-                                {key}
-                              </option>
-                            ))}
-                          </select>
-                        </Field>
+                        {preview.kind === 'video' && preview.url !== undefined ? (
+                          <Field label="Blob URL">
+                            <input
+                              className={inputClass}
+                              data-testid={`studio-video-url-${index}`}
+                              value={preview.url}
+                              onChange={(event) =>
+                                setPreview(selected.id, index, {
+                                  kind: 'video',
+                                  url: event.target.value,
+                                  ...(preview.poster !== undefined && { poster: preview.poster }),
+                                  caption: preview.caption,
+                                })
+                              }
+                            />
+                          </Field>
+                        ) : (
+                          <Field label="Asset">
+                            <select
+                              className={inputClass}
+                              data-testid={`studio-asset-${index}`}
+                              value={preview.assetKey}
+                              onChange={(event) =>
+                                setPreview(
+                                  selected.id,
+                                  index,
+                                  preview.kind === 'video'
+                                    ? {
+                                        kind: 'video',
+                                        assetKey: event.target.value,
+                                        ...(preview.poster !== undefined && {
+                                          poster: preview.poster,
+                                        }),
+                                        caption: preview.caption,
+                                      }
+                                    : { ...preview, assetKey: event.target.value },
+                                )
+                              }
+                            >
+                              {(data?.assetKeys ?? []).map((key) => (
+                                <option key={key} value={key}>
+                                  {key}
+                                </option>
+                              ))}
+                            </select>
+                          </Field>
+                        )}
                         <Field label="Caption">
                           <input
                             className={inputClass}

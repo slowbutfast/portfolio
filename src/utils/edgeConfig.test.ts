@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { BLOB_MEDIA_ORIGIN } from './blobMedia';
 import { IMMUTABLE_CACHE_CONTROL, SPEC_CSP, cspEquals, parseCsp } from './csp';
 
 interface HeaderRule {
@@ -46,6 +47,18 @@ describe('vercel.json matches the edge-deployment spec', () => {
     const csp = headerValue(globalRule, 'Content-Security-Policy');
     expect(csp, 'vercel.json must define a Content-Security-Policy').toBeDefined();
     expect(cspEquals(csp as string, SPEC_CSP)).toBe(true);
+  });
+
+  it('allows media only from self and the exact Blob store host', () => {
+    const csp = headerValue(globalRule, 'Content-Security-Policy') as string;
+    expect(parseCsp(csp).get('media-src')).toEqual(["'self'", BLOB_MEDIA_ORIGIN].sort());
+    // Posters and screenshots stay bundled, so images remain same-origin.
+    expect(parseCsp(csp).get('img-src')).toEqual(["'self'"]);
+  });
+
+  it('keeps the openspec edge-deployment requirement text in sync with SPEC_CSP', () => {
+    const spec = readFileSync(resolve(root, 'openspec/specs/edge-deployment/spec.md'), 'utf8');
+    expect(spec).toContain(`(\`${SPEC_CSP}\`)`);
   });
 
   it('restricts script-src to exactly self', () => {

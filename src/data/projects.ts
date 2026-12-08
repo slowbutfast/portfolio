@@ -53,7 +53,8 @@ function hydratePreview(preview: CatalogPreview): Preview {
     case 'video': {
       const hydrated: Extract<Preview, { kind: 'video' }> = {
         kind: 'video',
-        src: resolveAsset(preview.assetKey),
+        // Blob URLs were validated against BLOB_MEDIA_ORIGIN by validateCatalog.
+        src: preview.url ?? resolveAsset(preview.assetKey),
         caption: preview.caption,
       };
       if (preview.poster) hydrated.poster = resolveAsset(preview.poster);

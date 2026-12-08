@@ -1,15 +1,27 @@
 import type { ParadigmTag } from '../types/portfolio';
 import { deriveEdges } from '../utils/graphTopology';
 import { countSeedCrossings, type Positions } from '../utils/graphPlanarity';
+import { BLOB_MEDIA_ORIGIN, isBlobMediaUrl } from '../utils/blobMedia';
 
 export const PROJECT_ID_PATTERN = /^[a-z0-9-]+$/;
 export const RESERVED_PROJECT_ID = 'art-wip';
 export const RESERVED_TAG = 'art';
 export const MAX_CATALOG_BYTES = 256 * 1024;
 
+/** A video plays either a bundled asset or a clip hosted on the Blob store, never both. */
+export type CatalogVideoSource =
+  | { assetKey: string; url?: never }
+  | { url: string; assetKey?: never };
+
+export type CatalogVideoPreview = {
+  kind: 'video';
+  poster?: string;
+  caption: string;
+} & CatalogVideoSource;
+
 export type CatalogPreview =
   | { kind: 'terminal'; label: string }
-  | { kind: 'video'; assetKey: string; poster?: string; caption: string }
+  | CatalogVideoPreview
   | { kind: 'screenshot'; assetKey: string; caption: string }
   | { kind: 'wip'; label: string }
   | { kind: 'linkout'; url: string; label: string };
@@ -87,6 +99,20 @@ export function isSafeLink(value: unknown): value is string {
   }
 }
 
+function validateAssetKey(
+  value: unknown,
+  path: string,
+  errors: string[],
+  registries: CatalogRegistries,
+  alternative = '',
+): void {
+  if (!isNonEmptyString(value)) {
+    errors.push(`${path} ${alternative}is required`);
+  } else if (registries.assetKeys && !registries.assetKeys.has(value)) {
+    errors.push(`${path} "${value}" is not a bundled asset`);
+  }
+}
+
 function validatePreview(
   preview: unknown,
   index: number,
@@ -105,15 +131,23 @@ function validatePreview(
       if (!isNonEmptyString(preview.label)) errors.push(`${prefix}.label is required`);
       break;
     case 'screenshot':
+      // Screenshots are always bundled: small, content-hashed, same-origin for LCP.
+      validateAssetKey(preview.assetKey, `${prefix}.assetKey`, errors, registries);
+      if (!isNonEmptyString(preview.caption)) errors.push(`${prefix}.caption is required`);
+      break;
     case 'video':
-      if (!isNonEmptyString(preview.assetKey)) {
-        errors.push(`${prefix}.assetKey is required`);
-      } else if (registries.assetKeys && !registries.assetKeys.has(preview.assetKey)) {
-        errors.push(`${prefix}.assetKey "${preview.assetKey}" is not a bundled asset`);
+      if (preview.assetKey !== undefined && preview.url !== undefined) {
+        errors.push(`${prefix} must set exactly one of assetKey or url, not both`);
+      } else if (preview.url !== undefined) {
+        if (!isBlobMediaUrl(preview.url)) {
+          errors.push(`${prefix}.url must be a ${BLOB_MEDIA_ORIGIN}/media/*.mp4|webm URL`);
+        }
+      } else {
+        validateAssetKey(preview.assetKey, `${prefix}.assetKey`, errors, registries, 'or url ');
       }
       if (!isNonEmptyString(preview.caption)) errors.push(`${prefix}.caption is required`);
-      if (preview.poster !== undefined && !isNonEmptyString(preview.poster)) {
-        errors.push(`${prefix}.poster must be a non-empty string`);
+      if (preview.poster !== undefined) {
+        validateAssetKey(preview.poster, `${prefix}.poster`, errors, registries);
       }
       break;
     case 'linkout':
@@ -313,15 +347,14 @@ function orderedPreview(preview: CatalogPreview): Record<string, unknown> {
       return { kind: preview.kind, label: preview.label };
     case 'screenshot':
       return { kind: preview.kind, assetKey: preview.assetKey, caption: preview.caption };
-    case 'video':
-      return preview.poster === undefined
-        ? { kind: preview.kind, assetKey: preview.assetKey, caption: preview.caption }
-        : {
-            kind: preview.kind,
-            assetKey: preview.assetKey,
-            poster: preview.poster,
-            caption: preview.caption,
-          };
+    case 'video': {
+      const ordered: Record<string, unknown> = { kind: preview.kind };
+      if (preview.url !== undefined) ordered.url = preview.url;
+      else ordered.assetKey = preview.assetKey;
+      if (preview.poster !== undefined) ordered.poster = preview.poster;
+      ordered.caption = preview.caption;
+      return ordered;
+    }
     case 'linkout':
       return { kind: preview.kind, url: preview.url, label: preview.label };
   }

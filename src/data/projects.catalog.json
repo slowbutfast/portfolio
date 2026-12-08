@@ -29,6 +29,12 @@
       "liveUrl": "https://open-dungeon-three.vercel.app/",
       "previews": [
         {
+          "kind": "video",
+          "url": "https://dagopdfs9h1alifp.public.blob.vercel-storage.com/media/open-dungeon-v1.mp4",
+          "poster": "posters/open-dungeon.jpg",
+          "caption": "OpenDungeon gameplay walkthrough"
+        },
+        {
           "kind": "screenshot",
           "assetKey": "screenshots/open-dungeon.png",
           "caption": "OpenDungeon web canvas"
@@ -103,7 +109,8 @@
       "previews": [
         {
           "kind": "video",
-          "assetKey": "clip.mp4",
+          "url": "https://dagopdfs9h1alifp.public.blob.vercel-storage.com/media/transcribe-plus-v1.mp4",
+          "poster": "posters/transcribe-plus.jpg",
           "caption": "Transcribe Plus product walkthrough"
         },
         {
@@ -127,6 +134,12 @@
       "repo": "https://github.com/slowbutfast/sandwave-sim",
       "liveUrl": "https://sandwave-sim.vercel.app/",
       "previews": [
+        {
+          "kind": "video",
+          "url": "https://dagopdfs9h1alifp.public.blob.vercel-storage.com/media/sandwave-sim-v1.mp4",
+          "poster": "posters/sandwave-sim.jpg",
+          "caption": "Chladni plate simulation with sound"
+        },
         {
           "kind": "screenshot",
           "assetKey": "screenshots/sandwave-sim.png",
@@ -154,7 +167,12 @@
         {
           "kind": "screenshot",
           "assetKey": "screenshots/attention-max.png",
-          "caption": "Attention Max popup UI"
+          "caption": "Attention Max focus timer"
+        },
+        {
+          "kind": "screenshot",
+          "assetKey": "screenshots/attention-max-tasks.png",
+          "caption": "Attention Max task list"
         },
         {
           "kind": "linkout",
@@ -196,6 +214,12 @@
       "liveUrl": "https://www.ivyfilmfestival.org/",
       "previews": [
         {
+          "kind": "video",
+          "url": "https://dagopdfs9h1alifp.public.blob.vercel-storage.com/media/ivy-film-festival-2026-v1.mp4",
+          "poster": "posters/ivy-film-festival-2026.jpg",
+          "caption": "Ivy Film Festival 2026 site walkthrough"
+        },
+        {
           "kind": "linkout",
           "url": "https://www.ivyfilmfestival.org/",
           "label": "Visit festival site"
@@ -235,6 +259,12 @@
       "repo": "https://github.com/slowbutfast/photo-wall",
       "liveUrl": "/photos",
       "previews": [
+        {
+          "kind": "video",
+          "url": "https://dagopdfs9h1alifp.public.blob.vercel-storage.com/media/photo-wall-v1.mp4",
+          "poster": "posters/photo-wall.jpg",
+          "caption": "Photo Wall gallery walkthrough"
+        },
         {
           "kind": "linkout",
           "url": "/photos",
