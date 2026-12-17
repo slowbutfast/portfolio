@@ -165,11 +165,11 @@ export function ControlsOverlay({
           <button
             type="button"
             data-testid="view-toggle"
-            aria-label={view === 'graph' ? 'Switch to list view' : 'Switch to graph view'}
+            aria-label={view === 'graph' ? 'Switch to projects view' : 'Switch to graph view'}
             onClick={() => onViewChange(view === 'graph' ? 'list' : 'graph')}
             className={bareText}
           >
-            {view === 'graph' ? 'Grid' : 'Graph'}
+            {view === 'graph' ? 'Projects' : 'Graph'}
           </button>
           <div
             className="desktop-sound relative"

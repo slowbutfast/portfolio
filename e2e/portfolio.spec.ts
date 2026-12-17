@@ -170,7 +170,7 @@ test.describe('portfolio graph SPA', () => {
 
     await expect(page.getByTestId('brand-home')).toHaveText('Gregory Lazatin');
     await expect(page.getByTestId('nav-about')).toBeVisible();
-    await expect(page.getByTestId('view-toggle')).toHaveText('Grid');
+    await expect(page.getByTestId('view-toggle')).toHaveText('Projects');
     await expect(page.getByTestId('theme-toggle')).toBeVisible();
     await expect(page.getByTestId('controls-dropdown-trigger')).toBeVisible();
 
@@ -1616,7 +1616,13 @@ test.describe('portfolio graph SPA', () => {
     await page.goto('/');
     await expect(page.getByTestId('brand-home')).toHaveText('Gregory Lazatin');
     await expect(page.getByTestId('nav-about')).toHaveAccessibleName('About');
-    await expect(page.getByTestId('view-toggle')).toHaveAccessibleName('Switch to list view');
+    await expect(page.getByTestId('view-toggle')).toHaveAccessibleName('Switch to projects view');
+    await page.getByTestId('view-toggle').click();
+    await expect(page.getByTestId('view-toggle')).toHaveText('Graph');
+    await expect(page.getByTestId('view-toggle')).toHaveAccessibleName('Switch to graph view');
+    await page.getByTestId('view-toggle').click();
+    await expect(page.getByTestId('view-toggle')).toHaveText('Projects');
+    await expect(page.getByTestId('view-toggle')).toHaveAccessibleName('Switch to projects view');
     if (isMobile(testInfo)) {
       await expect(page.getByTestId('nav-github')).toBeHidden();
       await expect(page.getByTestId('audio-toggle')).toBeHidden();
